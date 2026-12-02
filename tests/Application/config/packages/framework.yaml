@@ -5,6 +5,9 @@ framework:
     csrf_protection: true
     session:
         handler_id: ~
+    # On Symfony 6.4, the serializer otherwise reads docblocks with doctrine/annotations, which fails on the
+    # Gedmo entities once doctrine/orm 3 has dropped its annotation classes
+    annotations: false
 
 when@dev:
     framework:

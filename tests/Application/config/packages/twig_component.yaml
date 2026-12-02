@@ -1,0 +1,5 @@
+# Symfony UX 3 requires the defaults, which UX 2 left optional. The test application has no components of its own
+twig_component:
+    anonymous_template_directory: 'components/'
+    defaults:
+        Setono\SyliusTermsPlugin\Tests\Application\Twig\Components\: 'components/'
