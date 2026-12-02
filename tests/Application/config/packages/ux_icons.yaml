@@ -1,8 +1,0 @@
-# Tests never touch the network, and the test http_client answers 404 to Iconify, from which Symfony UX Icons 3 fetches
-# the icons of Sylius 2.3's admin (the theme switcher). They render empty instead
-when@test: &test
-    ux_icons:
-        iconify: false
-        ignore_not_found: true
-
-when@test_pdf_off: *test
