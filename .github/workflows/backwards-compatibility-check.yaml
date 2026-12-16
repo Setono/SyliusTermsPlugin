@@ -13,14 +13,17 @@ jobs:
 
         steps:
             -   name: "Checkout"
-                uses: "actions/checkout@v4"
+                uses: "actions/checkout@v7"
                 with:
                     fetch-depth: 0
 
+            # Every release of the checker that PHP 8.1 to 8.3 can install needs an azjezz/psl version that Composer blocks
+            # for a security advisory. The checker ignores platform requirements when it installs each side, so this PHP
+            # only has to run the checker
             -   name: "Setup PHP, with composer and extensions"
                 uses: "shivammathur/setup-php@v2"
                 with:
-                    php-version: "8.1"
+                    php-version: "8.4"
                     coverage: "none"
 
             -   name: "Install tool"
